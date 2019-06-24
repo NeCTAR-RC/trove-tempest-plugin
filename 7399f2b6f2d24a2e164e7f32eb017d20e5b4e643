@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7109f4cb_96744952",
+        "filename": "trove_tempest_plugin/services/database/json/instances_client.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1000190
+      },
+      "writtenOn": "2019-06-24T04:58:40Z",
+      "side": 1,
+      "message": "some functions do not include \"self.expected_success\" check, think we should add them?",
+      "range": {
+        "startLine": 55,
+        "startChar": 0,
+        "endLine": 56,
+        "endChar": 35
+      },
+      "revId": "7399f2b6f2d24a2e164e7f32eb017d20e5b4e643",
+      "serverId": "f182a8af-62ca-4ceb-ab81-14f8fec9c6c5",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5e92cdb5_1ebb5000",
+        "filename": "trove_tempest_plugin/tests/api/database/instances/base.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000190
+      },
+      "writtenOn": "2019-06-24T04:58:40Z",
+      "side": 1,
+      "message": "not used",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 26
+      },
+      "revId": "7399f2b6f2d24a2e164e7f32eb017d20e5b4e643",
+      "serverId": "f182a8af-62ca-4ceb-ab81-14f8fec9c6c5",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e129dbb8_f4db6aa1",
+        "filename": "trove_tempest_plugin/tests/api/database/instances/base.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000190
+      },
+      "writtenOn": "2019-06-24T04:58:40Z",
+      "side": 1,
+      "message": "not used",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 33
+      },
+      "revId": "7399f2b6f2d24a2e164e7f32eb017d20e5b4e643",
+      "serverId": "f182a8af-62ca-4ceb-ab81-14f8fec9c6c5",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "24ec1032_fcb1c7de",
+        "filename": "trove_tempest_plugin/tests/api/database/instances/test_instance_actions.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000190
+      },
+      "writtenOn": "2019-06-24T04:58:40Z",
+      "side": 1,
+      "message": "not used",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 26
+      },
+      "revId": "7399f2b6f2d24a2e164e7f32eb017d20e5b4e643",
+      "serverId": "f182a8af-62ca-4ceb-ab81-14f8fec9c6c5",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1e3751a5_430bb4c5",
+        "filename": "trove_tempest_plugin/tests/api/database/instances/test_instance_actions.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1000190
+      },
+      "writtenOn": "2019-06-24T04:58:40Z",
+      "side": 1,
+      "message": "not used",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 0
+      },
+      "revId": "7399f2b6f2d24a2e164e7f32eb017d20e5b4e643",
+      "serverId": "f182a8af-62ca-4ceb-ab81-14f8fec9c6c5",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "50488b28_3bb137d1",
+        "filename": "trove_tempest_plugin/tests/api/database/instances/test_instance_actions.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1000190
+      },
+      "writtenOn": "2019-06-24T04:58:40Z",
+      "side": 1,
+      "message": "remove this?",
+      "range": {
+        "startLine": 53,
+        "startChar": 0,
+        "endLine": 55,
+        "endChar": 41
+      },
+      "revId": "7399f2b6f2d24a2e164e7f32eb017d20e5b4e643",
+      "serverId": "f182a8af-62ca-4ceb-ab81-14f8fec9c6c5",
+      "unresolved": true
+    }
+  ]
+}
