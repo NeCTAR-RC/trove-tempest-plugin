@@ -98,6 +98,7 @@ class BaseDatabaseTest(test.BaseTestCase):
         cls.db_flavor_ref = CONF.database.db_flavor_ref
         cls.db_current_version = CONF.database.db_current_version
         cls.datastore_type = CONF.database.datastore_type
+        cls.datastore_version = CONF.database.datastore_version
         cls.availability_zone = CONF.database.availability_zone
         cls.volume_size = CONF.database.volume_size
         cls.dns_name_server = CONF.database.dns_name_server
@@ -127,6 +128,9 @@ class BaseDatabaseTest(test.BaseTestCase):
             "datastore": {"type": CONF.database.datastore_type},
             "name": name
         }
+        if CONF.database.datastore_version:
+            instance_dict["datastore"]["version"] = \
+                CONF.database.datastore_version
         if backup_id:
             instance_dict["restorePoint"] = {"backupRef": backup_id}
 
