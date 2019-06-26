@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0b44117a_8908bb9c",
+        "filename": "trove_tempest_plugin/tests/api/database/instances/test_instance_actions.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1000104
+      },
+      "writtenOn": "2019-06-26T07:16:53Z",
+      "side": 1,
+      "message": "might want to move this too",
+      "range": {
+        "startLine": 83,
+        "startChar": 8,
+        "endLine": 83,
+        "endChar": 59
+      },
+      "revId": "8cc52da152f707ca848c996a0b57f3e3706a9894",
+      "serverId": "f182a8af-62ca-4ceb-ab81-14f8fec9c6c5",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "90142d27_452da8fe",
+        "filename": "trove_tempest_plugin/tests/scenario/database/test_backups.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1000104
+      },
+      "writtenOn": "2019-06-26T07:16:53Z",
+      "side": 1,
+      "message": "since it is for more than DB, utils.rand_name() instead?",
+      "range": {
+        "startLine": 74,
+        "startChar": 0,
+        "endLine": 76,
+        "endChar": 44
+      },
+      "revId": "8cc52da152f707ca848c996a0b57f3e3706a9894",
+      "serverId": "f182a8af-62ca-4ceb-ab81-14f8fec9c6c5",
+      "unresolved": true
+    }
+  ]
+}
