@@ -28,6 +28,24 @@ class InstanceActionsTest(base.WithInstanceBaseTest):
         waiters.wait_for_db_instance_status(self.client, self.instance_id,
                                             'ACTIVE')
 
+    @decorators.idempotent_id('39eff887-008b-4a93-bead-6ddc969117c3')
+    def test_resize_server(self):
+        self.client.resize_db_instance(self.instance_id,
+                                       self.db_flavor_ref_alt)
+        waiters.wait_for_db_instance_status(self.client, self.instance_id,
+                                            'ACTIVE')
+        instance = self.client.show_db_instance(self.instance_id)['instance']
+        self.assertEqual(self.db_flavor_ref_alt, instance['flavor']['id'])
+
+    @decorators.idempotent_id('bba1be08-409b-4916-b9a8-6ec03425cd6e')
+    def test_resize_volume(self):
+        new_size = 2
+        self.client.resize_db_instance_volume(self.instance_id, new_size)
+        waiters.wait_for_db_instance_status(self.client, self.instance_id,
+                                            'ACTIVE')
+        instance = self.client.show_db_instance(self.instance_id)['instance']
+        self.assertEqual(new_size, instance['volume']['size'])
+
     @decorators.idempotent_id('215fbcbe-40d3-4a8f-9fe1-55ea9e8fb814')
     def test_update_name(self):
         new_name = 'new-name'
