@@ -59,7 +59,7 @@ class DatabaseInstancesClient(rest_client.RestClient):
             body = json.loads(body)
         return rest_client.ResponseBody(resp, body)
 
-    def action(self, instance_id, action_name, **kwargs):
+    def _action(self, instance_id, action_name, **kwargs):
         post_body = json.dumps({action_name: kwargs})
         resp, body = self.post('instances/%s/action' % instance_id,
                                post_body)
@@ -70,7 +70,7 @@ class DatabaseInstancesClient(rest_client.RestClient):
 
     def restart_db_instance(self, instance_id):
         """Restart the db instance"""
-        return self.action(instance_id, "restart")
+        return self._action(instance_id, "restart")
 
     def upgrade_db_instance(self, instance_id, datastore_version):
         body = json.dumps({"instance": {
@@ -81,6 +81,12 @@ class DatabaseInstancesClient(rest_client.RestClient):
         if body:
             body = json.loads(body)
         return rest_client.ResponseBody(resp, body)
+
+    def resize_db_instance(self, instance_id, flavor_id):
+        return self._action(instance_id, "resize", flavorRef=flavor_id)
+
+    def resize_db_instance_volume(self, instance_id, new_size):
+        return self._action(instance_id, "resize", volume={'size': new_size})
 
     def delete_db_instance(self, instance_id):
         """Delete the db instance"""
