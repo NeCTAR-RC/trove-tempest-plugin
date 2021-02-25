@@ -53,7 +53,7 @@ class InstancesClient(rest_client.RestClient):
         """Updates the db instance"""
         url = 'instances/%s' % instance_id
         post_body = json.dumps({'instance': kwargs})
-        resp, body = self.patch(url, post_body)
+        resp, body = self.put(url, post_body)
         self.expected_success(202, resp.status)
         if body:
             body = json.loads(body)
