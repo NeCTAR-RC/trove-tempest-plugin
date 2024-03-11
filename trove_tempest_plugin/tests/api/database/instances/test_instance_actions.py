@@ -13,11 +13,17 @@
 #    License for the specific language governing permissions and limitations
 #    under the License.
 
+import testtools
+
+from tempest import config
 from tempest.lib import decorators
 
 from trove_tempest_plugin.common import utils
 from trove_tempest_plugin.common import waiters
 from trove_tempest_plugin.tests.api.database.instances import base
+
+
+CONF = config.CONF
 
 
 class InstanceActionsTest(base.WithInstanceBaseTest):
@@ -51,6 +57,8 @@ class InstanceActionsTest(base.WithInstanceBaseTest):
         databases = [x['name'] for x in databases]
         self.assertNotIn(name, databases)
 
+    @testtools.skipIf(CONF.database.datastore_type == 'postgresql',
+                      'Not supported on postgresql.')
     @decorators.idempotent_id('bf4840fe-8cf8-46a1-8371-13021e87c690')
     def test_enable_disable_root(self):
         root_show = self.client.root_show(self.instance_id)

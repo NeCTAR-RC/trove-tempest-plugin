@@ -13,12 +13,18 @@
 #    License for the specific language governing permissions and limitations
 #    under the License.
 
+import testtools
+
+from tempest import config
 from tempest.lib.common.utils import test_utils
 from tempest.lib import decorators
 
 from trove_tempest_plugin.common import utils
 from trove_tempest_plugin.common import waiters
 from trove_tempest_plugin.tests.api.database.instances import base
+
+
+CONF = config.CONF
 
 
 class BackupRestoreScenarioTest(base.WithInstanceBaseTest):
@@ -68,6 +74,8 @@ class BackupRestoreScenarioTest(base.WithInstanceBaseTest):
         self.assertEqual(databases, restored_databases)
         self.assertEqual(users, restored_users)
 
+    @testtools.skipIf(CONF.database.datastore_type == 'postgresql',
+                      'Not supported on postgresql.')
     @decorators.idempotent_id('ae37347c-9dac-4b4d-bf95-cb64722094dc')
     def test_restore_from_incremental_backup(self):
         # Create a user and a DB as verification restore works
