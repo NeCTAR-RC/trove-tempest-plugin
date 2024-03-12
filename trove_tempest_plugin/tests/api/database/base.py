@@ -96,6 +96,7 @@ class BaseDatabaseTest(test.BaseTestCase):
 
         cls.catalog_type = CONF.database.catalog_type
         cls.db_flavor_ref = CONF.database.db_flavor_ref
+        cls.db_flavor_ref_alt = CONF.database.db_flavor_ref_alt
         cls.db_current_version = CONF.database.db_current_version
         cls.datastore_type = CONF.database.datastore_type
         cls.datastore_version = CONF.database.datastore_version

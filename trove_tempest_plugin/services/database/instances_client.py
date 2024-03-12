@@ -82,6 +82,10 @@ class InstancesClient(rest_client.RestClient):
             body = json.loads(body)
         return rest_client.ResponseBody(resp, body)
 
+    def resize_db_instance(self, instance_id, flavor_id):
+        """Restart the db instance"""
+        return self.action(instance_id, "resize", flavorRef=flavor_id)
+
     def delete_db_instance(self, instance_id):
         """Delete the db instance"""
         url = 'instances/%s' % instance_id

@@ -34,6 +34,8 @@ DatabaseGroup = [
     cfg.StrOpt('db_flavor_ref',
                default="1",
                help="Valid primary flavor to use in Database tests."),
+    cfg.StrOpt('db_flavor_ref_alt',
+               help="Alternative flavor to use for resizes."),
     cfg.StrOpt('db_current_version',
                default="v1.0",
                help="Current database version to use in Database tests."),
