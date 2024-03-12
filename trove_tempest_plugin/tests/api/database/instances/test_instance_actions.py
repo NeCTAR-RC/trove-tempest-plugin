@@ -57,7 +57,7 @@ class InstanceActionsTest(base.WithInstanceBaseTest):
         databases = [x['name'] for x in databases]
         self.assertNotIn(name, databases)
 
-    @testtools.skipIf(CONF.database.datastore_type == 'postgresql',
+    @testtools.skipIf(CONF.database.datastore_type.lower() == 'postgresql',
                       'Not supported on postgresql.')
     @decorators.idempotent_id('bf4840fe-8cf8-46a1-8371-13021e87c690')
     def test_enable_disable_root(self):

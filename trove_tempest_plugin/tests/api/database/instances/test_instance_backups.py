@@ -61,7 +61,7 @@ class InstanceBackupsTest(base.WithInstanceBaseTest):
         backup_ids = [x['id'] for x in backups['backups']]
         self.assertNotIn(backup_id, backup_ids)
 
-    @testtools.skipIf(CONF.database.datastore_type == 'postgresql',
+    @testtools.skipIf(CONF.database.datastore_type.lower() == 'postgresql',
                       'Not supported on postgresql.')
     @decorators.idempotent_id('2ddab860-b487-481f-b89e-9ad06d5f6286')
     def test_backup_incremental(self):

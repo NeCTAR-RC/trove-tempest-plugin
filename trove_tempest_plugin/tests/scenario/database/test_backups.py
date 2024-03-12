@@ -74,7 +74,7 @@ class BackupRestoreScenarioTest(base.WithInstanceBaseTest):
         self.assertEqual(databases, restored_databases)
         self.assertEqual(users, restored_users)
 
-    @testtools.skipIf(CONF.database.datastore_type == 'postgresql',
+    @testtools.skipIf(CONF.database.datastore_type.lower() == 'postgresql',
                       'Not supported on postgresql.')
     @decorators.idempotent_id('ae37347c-9dac-4b4d-bf95-cb64722094dc')
     def test_restore_from_incremental_backup(self):
