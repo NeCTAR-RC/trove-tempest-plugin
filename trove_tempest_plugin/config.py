@@ -79,6 +79,14 @@ DatabaseGroup = [
         help="The Nova flavor ID used for resizing database instance."
     ),
     cfg.StrOpt(
+        'availability_zone',
+        default=None,
+        help=('The availability zone used for creating database instances. '
+              'Must be set if Trove is configured to require an availability '
+              'zone, otherwise instance creation is rejected. Leaving it '
+              'unset lets Trove pick the zone.')
+    ),
+    cfg.StrOpt(
         'shared_network',
         default="private",
         help=('Pre-defined network name or ID used for creating database '

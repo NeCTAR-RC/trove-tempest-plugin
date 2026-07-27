@@ -398,6 +398,12 @@ class BaseTroveTest(test.BaseTestCase):
                     ]
                 })
 
+        # Trove may be configured to require an availability zone for every
+        # instance, including replicas.
+        if CONF.database.availability_zone:
+            body['instance']['availability_zone'] = (
+                CONF.database.availability_zone)
+
         res = cls.client.create_resource("instances", body)
         cls.addClassResourceCleanup(cls.wait_for_instance_status,
                                     res["instance"]["id"],
