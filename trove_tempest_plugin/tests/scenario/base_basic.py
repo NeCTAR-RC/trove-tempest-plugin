@@ -138,6 +138,39 @@ class TestInstanceBasicBase(trove_base.BaseTroveTest):
         root_enabled = self.is_root_enabled(self.instance_id)
         self.assertTrue(root_enabled)
 
+    @decorators.idempotent_id('ace549b3-eee0-4502-bf20-7594d4bf4856')
+    def test_restart(self):
+        LOG.info(f"Restarting instance {self.instance_id}")
+        self.restart_instance(self.instance_id)
+
+    @decorators.idempotent_id('215fbcbe-40d3-4a8f-9fe1-55ea9e8fb814')
+    def test_update_name(self):
+        original_name = self.instance['name']
+        new_name = self.get_resource_name('renamed')
+
+        LOG.info(f"Renaming instance {self.instance_id} to {new_name}")
+        self.client.put_resource(f'instances/{self.instance_id}',
+                                 {"instance": {"name": new_name}})
+        self.wait_for_instance_status(self.instance_id,
+                                      expected_op_status=["HEALTHY"])
+
+        instance = self.client.get_resource(
+            'instances', self.instance_id)['instance']
+        self.assertEqual(new_name, instance['name'])
+
+        # Restore the name. The instance is shared by every test in the class
+        # and cls.instance was cached at setup, so leaving it renamed would
+        # make that copy stale for whatever runs next.
+        LOG.info(f"Restoring name {original_name} on {self.instance_id}")
+        self.client.put_resource(f'instances/{self.instance_id}',
+                                 {"instance": {"name": original_name}})
+        self.wait_for_instance_status(self.instance_id,
+                                      expected_op_status=["HEALTHY"])
+
+        instance = self.client.get_resource(
+            'instances', self.instance_id)['instance']
+        self.assertEqual(original_name, instance['name'])
+
 
 class TestInstanceBasicMySQLBase(TestInstanceBasicBase):
     def _access_db(self, ip, username=constants.DB_USER,
