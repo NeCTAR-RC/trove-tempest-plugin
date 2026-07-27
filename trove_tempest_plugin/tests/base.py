@@ -14,6 +14,7 @@
 #    under the License.
 import time
 
+import dns.resolver
 from oslo_log import log as logging
 from oslo_service import loopingcall
 from oslo_utils import netutils
@@ -511,10 +512,40 @@ class BaseTroveTest(test.BaseTestCase):
             raise exceptions.TimeoutException(message)
 
     @classmethod
+    def resolve_hostname(cls, hostname):
+        """Resolve a Trove instance hostname to an IPv4 address."""
+        resolver = dns.resolver.Resolver()
+
+        name_server = CONF.database.dns_name_server
+        if name_server and not netutils.is_valid_ip(name_server):
+            # The option can also name the server, in which case it has to be
+            # resolved with the system resolver first.
+            answers = resolver.resolve(name_server, 'A')
+            resolver.nameservers = [answer.address for answer in answers]
+        elif name_server:
+            resolver.nameservers = [name_server]
+
+        addresses = [answer.address for answer in
+                     resolver.resolve(hostname, 'A')]
+        if not addresses:
+            message = ('Failed to resolve instance hostname %s.' % hostname)
+            raise exceptions.TempestException(message)
+
+        return addresses[0]
+
+    @classmethod
     def get_instance_ip(cls, instance=None):
         if not instance:
             instance = cls.client.get_resource(
                 "instances", cls.instance_id)['instance']
+
+        # Trove can be deployed to hand out a DNS name rather than an address
+        # the test runner can reach directly. Setting dns_name_server opts in
+        # to resolving that name instead of reading the address off the
+        # instance.
+        hostname = instance.get('hostname')
+        if hostname and CONF.database.dns_name_server:
+            return cls.resolve_hostname(hostname)
 
         # TODO(lxkong): IPv6 needs to be tested.
         v4_ip = None

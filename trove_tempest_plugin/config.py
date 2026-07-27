@@ -85,6 +85,15 @@ DatabaseGroup = [
               'instance.')
     ),
     cfg.StrOpt(
+        'dns_name_server',
+        default=None,
+        help=('The DNS server used to resolve the database instance '
+              'hostname, either an address or a name. When set, tests reach '
+              'the instance by resolving the hostname Trove returns rather '
+              'than using the instance address directly. Only takes effect '
+              'if Trove is configured to assign hostnames.')
+    ),
+    cfg.StrOpt(
         'subnet_cidr',
         default='10.1.1.0/24',
         help=('The Neutron CIDR format subnet to use for database network '
