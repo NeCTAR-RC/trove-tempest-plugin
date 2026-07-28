@@ -13,10 +13,12 @@
 #    limitations under the License.
 
 from oslo_log import log as logging
+from tempest import config
 from tempest.lib import decorators
 
 from trove_tempest_plugin.tests import base as trove_base
 
+CONF = config.CONF
 LOG = logging.getLogger(__name__)
 
 
@@ -26,6 +28,18 @@ class TestInstanceUpdateAccessBase(trove_base.BaseTroveTest):
     Updating instance access needs to change the public IP address of the
     instance, so we need a separate test class for this.
     """
+    @classmethod
+    def skip_checks(cls):
+        super(TestInstanceUpdateAccessBase, cls).skip_checks()
+
+        # Skip before resource_setup so we don't build an instance only to
+        # find out that Trove will refuse to make it public.
+        if not CONF.database.assign_floating_ip:
+            raise cls.skipException(
+                "Updating instance access adds and removes a floating IP, "
+                "which assign_floating_ip turns off."
+            )
+
     def update_access_test(self):
         """Test update instance accessbility"""
         if 'access' not in self.instance:

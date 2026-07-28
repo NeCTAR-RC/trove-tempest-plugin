@@ -343,7 +343,6 @@ class BaseTroveTest(test.BaseTestCase):
                 "instance": {
                     "name": name,
                     "nics": [{"net-id": cls.private_network}],
-                    "access": {"is_public": True},
                     "replica_of": replica_of,
                 }
             }
@@ -379,8 +378,7 @@ class BaseTroveTest(test.BaseTestCase):
                         "size": 1,
                         "type": CONF.database.volume_type
                     },
-                    "nics": [{"net-id": cls.private_network}],
-                    "access": {"is_public": True}
+                    "nics": [{"net-id": cls.private_network}]
                 }
             }
             if backup_id:
@@ -397,6 +395,11 @@ class BaseTroveTest(test.BaseTestCase):
                         }
                     ]
                 })
+
+        # A floating IP needs a port Trove manages itself, which it only
+        # creates on some networks, so asking for one is opt out.
+        if CONF.database.assign_floating_ip:
+            body['instance']['access'] = {"is_public": True}
 
         # Trove may be configured to require an availability zone for every
         # instance, including replicas.

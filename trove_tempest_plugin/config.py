@@ -86,6 +86,15 @@ DatabaseGroup = [
               'zone, otherwise instance creation is rejected. Leaving it '
               'unset lets Trove pick the zone.')
     ),
+    cfg.BoolOpt(
+        'assign_floating_ip',
+        default=True,
+        help=('Whether to ask Trove for a floating IP (access.is_public) '
+              'when creating database instances. Turn this off on networks '
+              'where Nova creates the port, such as the Classic Provider '
+              'default network; the tests reach the instance on its fixed '
+              'address.')
+    ),
     cfg.StrOpt(
         'shared_network',
         default="private",
