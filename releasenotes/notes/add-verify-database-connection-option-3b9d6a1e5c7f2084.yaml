@@ -1,0 +1,8 @@
+---
+features:
+  - |
+    Add the ``verify_database_connection`` option. Turn it off when the test
+    runner has no network path to the database instances. The
+    ``test_database_access`` tests then only check the databases and users
+    that the Trove API returns. The default is on, which keeps the existing
+    behaviour.

@@ -110,6 +110,15 @@ DatabaseGroup = [
               'than using the instance address directly. Only takes effect '
               'if Trove is configured to assign hostnames.')
     ),
+    cfg.BoolOpt(
+        'verify_database_connection',
+        default=True,
+        help=('Whether test_database_access connects to the database from '
+              'the test runner. Turn this off when the test runner has no '
+              'network path to the database instances. The test then only '
+              'checks the databases and users that the Trove API returns. '
+              'The other tests still need a connection.')
+    ),
     cfg.StrOpt(
         'subnet_cidr',
         default='10.1.1.0/24',

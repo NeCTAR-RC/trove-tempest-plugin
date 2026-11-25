@@ -69,8 +69,7 @@ class TestInstanceBasicPostgreSQL(base_basic.TestInstanceBasicBase):
         user_names = [user['name'] for user in users]
         self.assertIn(constants.DB_USER, user_names)
 
-        LOG.info(f"Accessing database on {self.instance_ip}")
-        self._access_db(self.instance_ip)
+        self.check_database_connection()
 
     @decorators.idempotent_id('6c2c710c-0138-4215-8e08-6dfe605ba6a6')
     def test_user_database(self):

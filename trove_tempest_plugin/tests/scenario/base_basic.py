@@ -30,6 +30,22 @@ class TestInstanceBasicBase(trove_base.BaseTroveTest):
     def get_config_value(self, ip, option, **kwargs):
         pass
 
+    def check_database_connection(self):
+        """Connect to the database from the test runner.
+
+        Some deployments put the database instances on a network that the
+        test runner cannot reach. The verify_database_connection option
+        turns the connection off for them. The test then relies on the
+        results that Trove returned through its API.
+        """
+        if not CONF.database.verify_database_connection:
+            LOG.info(f"Not connecting to the database on {self.instance_ip} "
+                     "because verify_database_connection is off")
+            return
+
+        LOG.info(f"Accessing database on {self.instance_ip}")
+        self._access_db(self.instance_ip)
+
     def configuration_test(self, create_values, update_values,
                            need_restart=False):
         """Test configuration.
@@ -200,8 +216,7 @@ class TestInstanceBasicMySQLBase(TestInstanceBasicBase):
         user_names = [user['name'] for user in users]
         self.assertIn(constants.DB_USER, user_names)
 
-        LOG.info(f"Accessing database on {self.instance_ip}")
-        self._access_db(self.instance_ip)
+        self.check_database_connection()
 
     @decorators.idempotent_id("c5a9dcda-af5b-11ea-b87c-00224d6b7bc1")
     def test_user_database(self):
